@@ -1,0 +1,12 @@
+services:
+  mhc-jira-debugger:
+    build: .
+    container_name: mhc-jira-debugger
+    volumes:
+      - .:/app
+      - ./attachments:/app/attachments  # Mount attachments folder
+      - ./output:/app/output  # Mount output folder
+    working_dir: /app
+    command: python fetcher.py
+    env_file:
+      - .env
